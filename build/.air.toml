@@ -1,0 +1,11 @@
+# Working directory
+# . or absolute path, please note that the directories following must be under root.
+root = "."
+tmp_dir = "tmp"
+
+
+[build]
+cmd = "go build -o ./tmp/main ./main/"
+# Entrypoint binary relative to root. First item is the executable, more items are default arguments.
+entrypoint = [ "dlv", "exec", "--accept-multiclient", "--headless", "--continue",
+    "--listen=:8999", "--api-version", "2", "./tmp/main"]
